@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIG santé Thies</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <nav class="navbar">
+
+        <ul>
+            <li><a href="{% url 'etablissement_list' %}">Liste des établissements</a></li>
+            <li><a href="{% url 'creer_etablissement' %}">Ajouter un établissement</a></li>
+        </ul>
+
+    </nav>
+
+    <h1>Bienvenue sur le site SIG santé Thies</h1>
+    <p>Ce site est dédié à la gestion des établissements de santé dans la région de Thies. Vous pouvez consulter la liste des établissements, leurs détails et les catégories auxquelles ils appartiennent.</p>
+    <img src="{% static 'images/logo.jpeg' %}" alt="Image de santé" class="image" >
+    
+    
+</body>
+</html>

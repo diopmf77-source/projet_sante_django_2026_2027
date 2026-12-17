@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% load static %}
+    
+    {% block title %}<title>Détails de l'établissement</title>{% endblock %}
+    
+    {% block extra_head %}
+        <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% endblock %}
+    {% block content %}
+    <div>
+        <h1>{{ etablissement.nom }}</h1>
+        <p>{{ etablissement.categorie.nom }}</p>
+        {% if etablissement.latitude and etablissement.longitude %}
+            <p>Coordonnées : {{ etablissement.latitude }}, {{ etablissement.longitude }}</p>
+        {% endif %}
+    </div>
+    {% endblock %}

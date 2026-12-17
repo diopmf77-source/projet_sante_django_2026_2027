@@ -1,0 +1,25 @@
+{# Load the tag library #}
+{% load django_bootstrap5 %}
+{% load static %}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}">
+    {# Load CSS and JavaScript #}
+    {% bootstrap_css %}
+    {% bootstrap_javascript %}
+    {% block title %}App sante Thies{% endblock %}
+
+    
+</head>
+<body>
+    {% block content %}
+
+    {% endblock %}
+    
+</body>
+</html>
