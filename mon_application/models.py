@@ -21,9 +21,12 @@ class Commune(models.Model):
         return self.nom
 
 
+from django.contrib.gis.db import models
+
 class Etablissement(models.Model):
-    nom = models.CharField(max_length=180)
-    categorie = models.ForeignKey(Categorie, on_delete=models.PROTECT)
+    nom = models.CharField(max_length=100)
+    categorie = models.CharField(max_length=100)
+    geom = models.PointField(srid=4326, null=True, blank=True)
     commune = models.ForeignKey(
         Commune, on_delete=models.PROTECT, null=True, blank=True
     )
