@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Carte{% endblock %}
+
+{% block extra_head %}
+    {% load leaflet_tags %}
+    {% leaflet_js %}
+    {% leaflet_css %}
+    <script src="{% static 'css/map.js' %}"></script>
+{% endblock %}
+
+{% block content %}
+    <main
+        class="container"
+        id="map-page"
+        data-geojson-url="{% url 'geojson_data' %}"
+        data-communes-url="{% url 'communes_data' %}"
+    >
+        <h1>Carte des établissements de santé</h1>
+        <div class="map-container">
+            {% leaflet_map "Map_thies" callback="window.map_init_basic" %}
+        </div>
+        <p id="map-error" class="map-error" role="status" hidden></p>
+        <p><a href="{% url 'home' %}">Retour à l’accueil</a></p>
+    </main>
+{% endblock %}
+<div id="map-page"
+     data-geojson-url="{% url 'geojson_data' %}"
+     data-communes-url="{% url 'communes_data' %}">

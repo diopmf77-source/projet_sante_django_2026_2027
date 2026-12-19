@@ -1,7 +1,8 @@
-from mon_application.models import Etablissement
-from django.contrib.gis.utils import LayerMapping
 from pathlib import Path
 
+from django.contrib.gis.utils import LayerMapping
+
+from mon_application.models import Etablissement
 
 Layer_Mapping = {
     "nom": "DESIGNATIO",

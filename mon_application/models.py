@@ -1,10 +1,13 @@
+from typing import ClassVar
+
 from django.contrib.gis.db import models
+
 
 class Categorie(models.Model):
     nom = models.CharField(max_length=100, unique=True)
 
     class Meta:
-        ordering = ["nom"]
+        ordering: ClassVar[list[str]] = ["nom"]
 
     def __str__(self):
         return self.nom
@@ -15,13 +18,11 @@ class Commune(models.Model):
     polygon = models.PolygonField(null=True, blank=True)
 
     class Meta:
-        ordering = ["nom"]
+        ordering: ClassVar[list[str]] = ["nom"]
 
     def __str__(self):
         return self.nom
 
-
-from django.contrib.gis.db import models
 
 class Etablissement(models.Model):
     nom = models.CharField(max_length=100)

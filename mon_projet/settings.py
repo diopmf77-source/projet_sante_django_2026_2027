@@ -12,6 +12,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 
 import os
 from pathlib import Path
+
 import environ
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -49,6 +50,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'django.contrib.gis',
+    'leaflet',
     'mon_application',
     'django_extensions',
     'django_bootstrap5',
@@ -140,3 +142,24 @@ STATICFILES_DIRS = [BASE_DIR / 'static']
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+LEAFLET_CONFIG = {
+    'SPATIAL_EXTENT': (-18.5, 11, -11, 18),
+    'ATTRIBUTION_PREFIX': '',
+    'FORCE_IMAGE_PATH':True,
+    'MINIMAP': True,
+
+    'TILES': [('OpenStreetMap','https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png', {'maxZoom': 19,'attribution': '&copy; <a href="https://www.openstreetmap.fr/">OpenStreetMap France</a> | <a href="https://www.openstreetmap.org/copyright">Contributeurs OpenStreetMap</a>'}),
+            ('ESRI Satellite', 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{'attribution': 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community','maxZoom': 18}),
+
+    ],
+
+    # 'SRID': 4326, # See http://spatialreference.org
+
+    'DEFAULT_CENTER': (14.791, -16.961),
+    'DEFAULT_ZOOM': 12,
+    # 'MIN_ZOOM': 3,
+    'MAX_ZOOM': 18,
+    'DEFAULT_PRECISION': 6,
+    'NO_GLOBALS' : True,
+    'RESET_VIEW':False,
+}

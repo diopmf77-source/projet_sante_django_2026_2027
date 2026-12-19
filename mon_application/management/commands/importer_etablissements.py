@@ -8,6 +8,7 @@ import json
 import urllib.parse
 import urllib.request
 
+from django.contrib.gis.geos import Point
 from django.core.management.base import BaseCommand, CommandError
 
 from mon_application.models import Categorie, Commune, Etablissement
@@ -129,8 +130,9 @@ class Command(BaseCommand):
         for el in elements:
             tags = el.get("tags", {})
             nom = tags.get("name")
-            lat = el.get("lat") or el.get("center", {}).get("lat")
-            lon = el.get("lon") or el.get("center", {}).get("lon")
+            center = el.get("center", {})
+            lat = el.get("lat", center.get("lat"))
+            lon = el.get("lon", center.get("lon"))
             if not nom or lat is None or lon is None:
                 ignores += 1
                 continue
@@ -142,10 +144,11 @@ class Command(BaseCommand):
             _, created = Etablissement.objects.update_or_create(
                 nom=nom,
                 defaults={
-                    "categorie": categorie,
+                    "categorie": categorie.nom,
                     "commune": commune,
                     "latitude": float(lat),
                     "longitude": float(lon),
+                    "geom": Point(float(lon), float(lat), srid=4326),
                 },
             )
             if created:

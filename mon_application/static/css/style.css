@@ -131,3 +131,30 @@ p {
     border-radius: 10px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
+
+.map-container,
+#Map_thies {
+    width: 100%;
+    height: 500px;
+}
+
+.info.legend {
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 6px;
+    line-height: 1.8;
+    text-align: left;
+}
+
+.legend-marker {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-right: 8px;
+    border: 1px solid #263746;
+    border-radius: 50%;
+}
+
+.map-error {
+    color: #a12622;
+}

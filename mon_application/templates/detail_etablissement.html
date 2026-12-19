@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static %}
     
-    {% block title %}<title>Détails de l'établissement</title>{% endblock %}
+    {% block title %}Détails de l'établissement{% endblock %}
     
     {% block extra_head %}
         <link rel="stylesheet" href="{% static 'css/style.css' %}">
@@ -9,8 +9,10 @@
     {% block content %}
     <div>
         <h1>{{ etablissement.nom }}</h1>
-        <p>{{ etablissement.categorie.nom }}</p>
-        {% if etablissement.latitude and etablissement.longitude %}
+        <p>{{ etablissement.categorie }}</p>
+        {% if etablissement.geom %}
+            <p>Coordonnées : {{ etablissement.geom.y }}, {{ etablissement.geom.x }}</p>
+        {% elif etablissement.latitude is not None and etablissement.longitude is not None %}
             <p>Coordonnées : {{ etablissement.latitude }}, {{ etablissement.longitude }}</p>
         {% endif %}
     </div>

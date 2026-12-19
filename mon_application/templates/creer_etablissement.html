@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block title %}<title>Créer un établissement</title>{% endblock %}
+{% block title %}Créer un établissement{% endblock %}
 
 {% block content %}
     <div class="container">
@@ -8,7 +8,7 @@
         <form method="post">
             {% csrf_token %}
             {{ form.as_p }}
-        <button type="submit" class="btn btn-success">Enregistrer</button>
+            <button type="submit" class="btn btn-success">Enregistrer</button>
         </form>
     </div>
 {% endblock %}
